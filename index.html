@@ -1,57 +1,359 @@
 <!doctype html>
-<html lang="sw">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#102a43" />
-    <meta name="description" content="Tembelea Ruaha Catholic University kupitia RUCU Virtual Campus. Chunguza maeneo ya chuo kwa njia ya kidijitali." />
-    <title>RUCU Virtual Campus | Explore the Campus</title>
+    <meta
+      name="description"
+      content="Explore the RUCU campus in 3D. Walk the compound, visit the plaza, academic block, red-brick classrooms and sports pavilion, and see real footage from Ruaha Catholic University, Iringa."
+    />
+    <meta property="og:title" content="RUCU Virtual Campus | Explore the compound in 3D" />
+    <meta
+      property="og:description"
+      content="A student-built 3D walkthrough of the RUCU campus, modelled from real footage and photographs."
+    />
+    <title>RUCU Virtual Campus | Explore the compound in 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
+    <a class="skip-link" href="#explore">Skip to the 3D campus</a>
+
     <div id="app">
       <header class="topbar">
-        <a class="brand" href="#home" aria-label="RUCU Virtual Campus home"><span class="brand-mark">R</span><span>RUCU <b>VIRTUAL CAMPUS</b></span></a>
-        <nav><a href="#explore">Explore</a><a href="#about">About</a><a href="#guide">Campus Guide</a></nav>
+        <a class="brand" href="#home" aria-label="RUCU Virtual Campus home">
+          <span class="brand-mark">R</span>
+          <span>RUCU <b>VIRTUAL CAMPUS</b></span>
+        </a>
+
+        <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav aria-label="Main">
+          <a href="#explore">Explore</a>
+          <a href="#media">Campus media</a>
+          <a href="#guide">Guide</a>
+          <a href="#about">About</a>
+        </nav>
+
         <a class="top-cta" href="#explore">Start exploring <span>↗</span></a>
       </header>
+
       <main>
+        <!-- ============================ HERO ============================ -->
         <section class="hero" id="home">
           <div class="hero-copy">
-            <p class="eyebrow"><span></span> A digital campus experience</p>
-            <h1>Explore RUCU.<br><em>Find your way.</em></h1>
-            <p class="intro">Discover the campus, explore key locations and get a feel for university life — wherever you are.</p>
-            <div class="hero-actions"><a class="primary-btn" href="#explore">Explore the campus <span>→</span></a><a class="text-btn" href="#guide">View campus guide</a></div>
-            <div class="hero-note"><span class="live-dot"></span> Built for mobile and desktop</div>
+            <p class="eyebrow"><span></span> Built from real campus footage</p>
+            <h1>Walk the campus.<br /><em>Before you arrive.</em></h1>
+            <p class="intro">
+              A 3D walkthrough of the Ruaha Catholic University compound in Iringa — the main gate,
+              the central plaza, the academic block, the red-brick classrooms and the sports
+              pavilion. Modelled from footage shot on campus.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="#explore">Enter the 3D campus <span>→</span></a>
+              <a class="text-btn" href="#media">Watch the footage</a>
+            </div>
+            <dl class="hero-stats">
+              <div><dt>Locations</dt><dd>8</dd></div>
+              <div><dt>Photo spots</dt><dd>7</dd></div>
+              <div><dt>Footage</dt><dd>4 clips</dd></div>
+            </dl>
           </div>
-          <div class="hero-art" aria-label="Illustration of a university campus">
-            <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
-            <div class="campus-building building-a"><div class="roof"></div><div class="windows"></div><div class="door"></div></div>
-            <div class="campus-building building-b"><div class="roof"></div><div class="windows"></div></div>
-            <div class="tree tree-a"><i></i><b></b></div><div class="tree tree-b"><i></i><b></b></div>
-            <div class="path"></div><div class="art-label">RUCU · IRINGA, TANZANIA</div>
+
+          <div class="hero-art">
+            <figure class="hero-photo">
+              <img
+                src="/media/academic-block.jpg"
+                alt="A multi-storey academic building on the RUCU campus"
+                loading="eager"
+              />
+              <figcaption>Academic block · Iringa</figcaption>
+            </figure>
+            <figure class="hero-photo secondary">
+              <img
+                src="/media/brick-classroom.jpg"
+                alt="A single-storey red-brick classroom block with a green metal roof"
+                loading="lazy"
+              />
+              <figcaption>Red-brick classrooms</figcaption>
+            </figure>
           </div>
         </section>
+
+        <!-- ========================== 3D EXPLORER ======================== -->
         <section class="explore-section" id="explore">
-          <div class="section-heading"><div><p class="eyebrow">THE EXPERIENCE</p><h2>Take a look around</h2></div><p>Choose a destination or move around the 3D campus freely.</p></div>
-          <div class="viewer">
-            <div class="viewer-top"><div><span class="viewer-pulse"></span> CAMPUS EXPLORER <small>PREVIEW ENVIRONMENT</small></div><span class="preview-tag">CONCEPT MODEL</span></div>
-            <div id="campus-view" class="campus-view"><div class="loading-state">Preparing your campus view…</div></div>
-            <div class="viewer-controls"><div class="destination-control"><label for="destination">QUICK DESTINATION</label><select id="destination"><option value="gate">Main Gate</option><option value="admin">Administration</option><option value="library">Library</option><option value="labs">Computer Labs</option><option value="lecture">Lecture Halls</option><option value="cafeteria">Cafeteria</option></select></div><button id="go-destination" class="primary-btn small">Go to location →</button><p class="control-hint">Desktop: WASD / arrow keys + drag to look. Mobile: drag to look around.</p></div>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE 3D COMPOUND</p>
+              <h2>Take a look around</h2>
+            </div>
+            <p>
+              Drag to look. Walk with WASD or the arrow keys. Tap a glowing marker to see the real
+              photograph from that spot.
+            </p>
           </div>
-          <p class="disclaimer">This is an early conceptual preview. Building positions and campus details are not yet verified against an official RUCU site plan.</p>
+
+          <div class="viewer">
+            <div class="viewer-top">
+              <div>
+                <span class="viewer-pulse"></span>
+                CAMPUS EXPLORER
+                <small>MODELLED FROM FOOTAGE</small>
+              </div>
+              <span class="preview-tag">RUCU · IRINGA</span>
+            </div>
+
+            <div id="campus-view" class="campus-view">
+              <div class="loading-state">
+                <span class="spinner" aria-hidden="true"></span>
+                Building the campus…
+              </div>
+              <div id="joystick" class="joystick" data-ui aria-hidden="true">
+                <div id="joystick-knob" class="joystick-knob"></div>
+              </div>
+            </div>
+
+            <div class="viewer-controls">
+              <div class="destination-control">
+                <label for="destination">QUICK DESTINATION</label>
+                <select id="destination" data-ui>
+                  <option value="gate">Main Gate</option>
+                  <option value="plaza">Central Plaza</option>
+                  <option value="academic">Academic Block</option>
+                  <option value="classrooms">Red-brick Classrooms</option>
+                  <option value="office">Office Block</option>
+                  <option value="library">Library</option>
+                  <option value="sports">Sports Pavilion</option>
+                  <option value="cafeteria">Cafeteria</option>
+                </select>
+              </div>
+              <button id="go-destination" class="primary-btn small" data-ui>Go to location →</button>
+              <p class="control-hint">
+                <span class="hint-desktop">WASD / arrows to walk · drag to look · Shift to run · Q/E for altitude</span>
+                <span class="hint-mobile">Drag to look · use the joystick to walk · tap a marker for a photo</span>
+              </p>
+            </div>
+          </div>
+
+          <p class="disclaimer">
+            Layout is modelled from camera footage and is approximate. Building positions and
+            dimensions have not yet been surveyed against an official campus plan.
+          </p>
         </section>
-        <section class="guide-section" id="guide"><p class="eyebrow">CAMPUS GUIDE</p><h2>Places to discover</h2><div class="location-grid">
-          <article><span>01</span><h3>Main Gate</h3><p>Begin your digital visit and find your way into campus.</p></article>
-          <article><span>02</span><h3>Administration</h3><p>Explore the university's administration area.</p></article>
-          <article><span>03</span><h3>University Library</h3><p>A place for reading, research and independent study.</p></article>
-          <article><span>04</span><h3>Computer Labs</h3><p>Discover learning spaces for technology and practical work.</p></article>
-          <article><span>05</span><h3>Lecture Halls</h3><p>Find teaching and learning spaces around campus.</p></article>
-          <article><span>06</span><h3>Cafeteria</h3><p>Locate a place to take a break and meet fellow students.</p></article>
-        </div></section>
-        <section class="about-section" id="about"><div><p class="eyebrow">ABOUT THIS PROJECT</p><h2>Campus discovery,<br>made more accessible.</h2></div><p>RUCU Virtual Campus is an independent student-led digital exploration project intended to help prospective students, families and visitors become familiar with campus spaces. It is not an official RUCU service or publication.</p></section>
+
+        <!-- ============================ MEDIA =========================== -->
+        <section class="media-section" id="media">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">REAL CAMPUS FOOTAGE</p>
+              <h2>Photographs &amp; video</h2>
+            </div>
+            <p>
+              Stills pulled from footage recorded on the compound, plus short clips from the
+              original walk-through.
+            </p>
+          </div>
+
+          <div class="media-tabs" role="tablist">
+            <button class="media-tab active" data-tab="photos" role="tab" aria-selected="true">
+              Photographs
+            </button>
+            <button class="media-tab" data-tab="videos" role="tab" aria-selected="false">
+              Video tour
+            </button>
+          </div>
+
+          <div class="media-panel active" data-panel="photos">
+            <div class="photo-grid">
+              <figure class="photo-card wide" data-photo="/media/campus-square.jpg" data-caption="Paved campus square">
+                <img src="/media/campus-square.jpg" alt="Paved campus square with students walking" loading="lazy" />
+                <figcaption><span>Paved campus square</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/gate-road.jpg" data-caption="Approach to the main gate">
+                <img src="/media/gate-road.jpg" alt="Dirt road leading to the main gate" loading="lazy" />
+                <figcaption><span>Approach to the main gate</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/plaza-walkway.jpg" data-caption="Walkway through the plaza">
+                <img src="/media/plaza-walkway.jpg" alt="Students walking along a paved plaza with hedges" loading="lazy" />
+                <figcaption><span>Plaza walkway</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/brick-classroom.jpg" data-caption="Red-brick classroom block">
+                <img src="/media/brick-classroom.jpg" alt="Red-brick single-storey classroom block" loading="lazy" />
+                <figcaption><span>Red-brick classrooms</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/academic-block.jpg" data-caption="The academic block">
+                <img src="/media/academic-block.jpg" alt="Multi-storey academic building" loading="lazy" />
+                <figcaption><span>Academic block</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/sports-pavilion.jpg" data-caption="Covered sports pavilion">
+                <img src="/media/sports-pavilion.jpg" alt="Covered sports pavilion with a blue roof" loading="lazy" />
+                <figcaption><span>Sports pavilion</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/office-block.jpg" data-caption="Office block and car park">
+                <img src="/media/office-block.jpg" alt="Single-storey office building with a red roof and parked cars" loading="lazy" />
+                <figcaption><span>Office block</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/plaza-hedges.jpg" data-caption="Trimmed hedges and mature trees">
+                <img src="/media/plaza-hedges.jpg" alt="Trimmed hedges and trees along a campus path" loading="lazy" />
+                <figcaption><span>Hedges &amp; trees</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/campus-grounds.jpg" data-caption="Open campus grounds">
+                <img src="/media/campus-grounds.jpg" alt="Open red-earth campus grounds" loading="lazy" />
+                <figcaption><span>Campus grounds</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/brick-walkway.jpg" data-caption="Concrete walkway past the classrooms">
+                <img src="/media/brick-walkway.jpg" alt="Concrete walkway beside the brick classrooms" loading="lazy" />
+                <figcaption><span>Concrete walkway</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/gate-wall.jpg" data-caption="Boundary wall at the entrance">
+                <img src="/media/gate-wall.jpg" alt="Brick boundary wall with decorative blocks" loading="lazy" />
+                <figcaption><span>Boundary wall</span><em>View</em></figcaption>
+              </figure>
+
+              <figure class="photo-card" data-photo="/media/ramp-stonewall.jpg" data-caption="Stone-walled ramp">
+                <img src="/media/ramp-stonewall.jpg" alt="Ramp with stone walls" loading="lazy" />
+                <figcaption><span>Stone-walled ramp</span><em>View</em></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="media-panel" data-panel="videos">
+            <div class="video-grid">
+              <button class="video-card" data-video="/media/tour-gate.mp4" data-poster="/media/poster-gate.jpg" data-caption="Walking in from the main gate">
+                <img src="/media/poster-gate.jpg" alt="" loading="lazy" />
+                <span class="play-badge">▶</span>
+                <span class="video-meta"><b>Main gate approach</b><small>Walk-in · 70s</small></span>
+              </button>
+
+              <button class="video-card" data-video="/media/tour-plaza.mp4" data-poster="/media/poster-plaza.jpg" data-caption="Crossing the central plaza">
+                <img src="/media/poster-plaza.jpg" alt="" loading="lazy" />
+                <span class="play-badge">▶</span>
+                <span class="video-meta"><b>Central plaza</b><small>Walk-through · 89s</small></span>
+              </button>
+
+              <button class="video-card" data-video="/media/tour-academic.mp4" data-poster="/media/poster-academic.jpg" data-caption="Offices, car park and the academic block">
+                <img src="/media/poster-academic.jpg" alt="" loading="lazy" />
+                <span class="play-badge">▶</span>
+                <span class="video-meta"><b>Offices &amp; academic block</b><small>1 min · 4K source</small></span>
+              </button>
+
+              <button class="video-card" data-video="/media/tour-classrooms.mp4" data-poster="/media/poster-classrooms.jpg" data-caption="Along the red-brick classroom block">
+                <img src="/media/poster-classrooms.jpg" alt="" loading="lazy" />
+                <span class="play-badge">▶</span>
+                <span class="video-meta"><b>Red-brick classrooms</b><small>1 min · 4K source</small></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ GUIDE =========================== -->
+        <section class="guide-section" id="guide">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CAMPUS GUIDE</p>
+              <h2>Places to discover</h2>
+            </div>
+            <p>Eight key locations you can walk to inside the 3D campus.</p>
+          </div>
+
+          <div class="location-grid">
+            <article class="reveal">
+              <span>01</span>
+              <h3>Main Gate</h3>
+              <p>The brick entrance and boundary wall that frame the approach to the compound.</p>
+            </article>
+            <article class="reveal">
+              <span>02</span>
+              <h3>Central Plaza</h3>
+              <p>Interlocking brick paving, trimmed hedges and the mature trees at the heart of campus.</p>
+            </article>
+            <article class="reveal">
+              <span>03</span>
+              <h3>Academic Block</h3>
+              <p>The tall cream building with balcony bands and blue glazing.</p>
+            </article>
+            <article class="reveal">
+              <span>04</span>
+              <h3>Red-brick Classrooms</h3>
+              <p>Single-storey teaching rooms in exposed brick under a green metal roof.</p>
+            </article>
+            <article class="reveal">
+              <span>05</span>
+              <h3>Library</h3>
+              <p>A quiet place for reading, research and independent study.</p>
+            </article>
+            <article class="reveal">
+              <span>06</span>
+              <h3>Sports Pavilion</h3>
+              <p>The covered blue-roofed pavilion beside the painted court and water tower.</p>
+            </article>
+            <article class="reveal">
+              <span>07</span>
+              <h3>Office Block</h3>
+              <p>Administration and staff offices under a red corrugated roof.</p>
+            </article>
+            <article class="reveal">
+              <span>08</span>
+              <h3>Cafeteria</h3>
+              <p>Where students take a break between lectures.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============================ ABOUT =========================== -->
+        <section class="about-section" id="about">
+          <div>
+            <p class="eyebrow">ABOUT THIS PROJECT</p>
+            <h2>Campus discovery,<br />made more accessible.</h2>
+          </div>
+          <div class="about-copy">
+            <p>
+              RUCU Virtual Campus is an independent student-led project that turns footage of the
+              compound into an explorable 3D model, so prospective students, families and visitors
+              can get a feel for the campus before arriving.
+            </p>
+            <p>
+              Every building in the scene is modelled from what the footage shows. Where the
+              footage was unclear, geometry is approximate and marked as such. It is not an
+              official RUCU service or publication.
+            </p>
+            <p class="about-next">
+              <strong>What comes next:</strong> surveying exact building positions with a GPS
+              walk-through, replacing approximate geometry with measured dimensions, and adding
+              accessible route guidance.
+            </p>
+          </div>
+        </section>
       </main>
-      <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">R</span><span>RUCU <b>VIRTUAL CAMPUS</b></span></a><p>Independent digital campus project · Iringa, Tanzania</p><p>Created with <strong>Dream in Binary</strong></p><small>© <span id="year"></span> RUCU Virtual Campus. All rights reserved.</small></footer>
+
+      <footer>
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-mark">R</span>
+          <span>RUCU <b>VIRTUAL CAMPUS</b></span>
+        </a>
+        <p>Independent digital campus project · Iringa, Tanzania</p>
+        <p>Created with <strong>Dream in Binary</strong></p>
+        <small>© <span id="year"></span> RUCU Virtual Campus. All rights reserved.</small>
+      </footer>
     </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
