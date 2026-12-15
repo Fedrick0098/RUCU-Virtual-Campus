@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 
+// Matches the base path used by the Pages workflow.
+const MEDIA = `${import.meta.env.BASE_URL}media/`;
+
 /* ------------------------------------------------------------------ *
  * Lightbox for photos
  * ------------------------------------------------------------------ */
@@ -133,7 +136,7 @@ export function initHotspots({ camera, domElement, targets, controls }) {
     const spot = hits[0].object.userData.hotspot;
     if (!spot) return;
 
-    openPhoto(`/media/${spot.photo}`, spot.title);
+    openPhoto(`${MEDIA}${spot.photo}`, spot.title);
 
     // Turn the camera towards whatever was clicked.
     const world = hits[0].point;

@@ -13,7 +13,8 @@ import * as THREE from 'three';
  * Coordinates are metres. +X is east, +Z is south (towards the gate).
  */
 
-const MEDIA = '/media/';
+// BASE_URL is "/" in dev and "/RUCU-Virtual-Campus/" on GitHub Pages.
+const MEDIA = `${import.meta.env.BASE_URL}media/`;
 
 /**
  * Loads a surface texture. If the file is missing (for example before the media
