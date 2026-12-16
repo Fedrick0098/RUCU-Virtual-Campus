@@ -76,7 +76,7 @@ function buildSky(scene) {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   scene.background = tex;
-  // Distant haze only: the hills sit 250-330 m out and should stay green
+  // Distant haze only: the hills sit 380-470 m out and should stay green
   // rather than washing out to white pyramids.
   scene.fog = new THREE.Fog(0xd7e3e6, 190, 780);
 }
