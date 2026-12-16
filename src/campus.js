@@ -107,6 +107,22 @@ function buildTerrain(scene, loader) {
   plaza.rotation.x = -Math.PI / 2;
   group.add(plaza);
 
+  // The campus-square photo shows a low turquoise retaining wall and broad steps.
+  const blueEdgeMat = surface({ color: 0x55a9b4, roughness: 0.95 });
+  const edge = mesh(new THREE.BoxGeometry(54, 0.72, 0.62), blueEdgeMat, 0, 0.38, -31, { cast: true });
+  group.add(edge);
+  for (let step = 0; step < 4; step++) {
+    const stair = mesh(
+      new THREE.BoxGeometry(12, 0.18, 1.05),
+      surface({ color: 0xc9c2b5, roughness: 1 }),
+      17,
+      0.09 + step * 0.18,
+      -26 + step * 1.05,
+      { cast: false }
+    );
+    group.add(stair);
+  }
+
   // Concrete walkways radiating out from the plaza.
   const pathMat = surface({ color: 0xd5d0c4, roughness: 1 });
   assignTexture(pathMat, loader, 'tex-concrete.jpg', { repeat: [1, 6] });
@@ -160,75 +176,57 @@ function buildHills(scene) {
  * ------------------------------------------------------------------ */
 
 function buildBoundary(scene, colliders, loader) {
-  const wallMat = surface({ color: 0xb98a6f, roughness: 1 });
-  assignTexture(wallMat, loader, 'tex-brick.jpg', { repeat: [6, 2] });
+  // The reference photos show a long brick side-wall beside an earth road,
+  // not a monumental gateway with a cross-beam or RUCU sign.
+  const wallMat = surface({ color: 0x9f765f, roughness: 1 });
+  assignTexture(wallMat, loader, 'tex-brick.jpg', { repeat: [10, 3] });
 
-  const Z = 62;          // south boundary line
-  const HALF = 90;       // campus half-width
-  const GATE = 7;        // half-width of the gate opening
-  const H = 2.6;
-
-  // Two runs of wall either side of the gate.
-  const runs = [
-    [-HALF / 2 - GATE / 2, HALF - GATE],
-    [HALF / 2 + GATE / 2, HALF - GATE],
-  ];
-
-  for (const [cx, len] of runs) {
-    const wall = mesh(new THREE.BoxGeometry(len, H, 0.5), wallMat, cx, H / 2, Z);
-    scene.add(wall);
-    colliders.push({ x: cx, z: Z, w: len, d: 0.5 });
-
-    // Decorative lattice blocks along the top.
-    const blockMat = surface({ color: 0xc9a58a, roughness: 1 });
-    for (let i = 0; i < Math.floor(len / 1.6); i++) {
-      const bx = cx - len / 2 + 0.8 + i * 1.6;
-      const blk = mesh(new THREE.BoxGeometry(1.0, 0.55, 0.42), blockMat, bx, H + 0.28, Z);
-      scene.add(blk);
-    }
-
-    // Pillars at intervals.
-    const pillarMat = surface({ color: 0xb08a6e, roughness: 1 });
-    for (let i = 0; i <= Math.floor(len / 8); i++) {
-      const px = cx - len / 2 + i * 8;
-      scene.add(mesh(new THREE.BoxGeometry(0.7, H + 0.9, 0.7), pillarMat, px, (H + 0.9) / 2, Z));
-    }
-  }
-
-  // Gate pillars + beam.
-  const gateMat = surface({ color: 0xd6cbb8, roughness: 0.95 });
-  for (const sx of [-1, 1]) {
-    scene.add(mesh(new THREE.BoxGeometry(1.4, 4.4, 1.4), gateMat, sx * (GATE + 0.7), 2.2, Z));
-  }
-  scene.add(mesh(new THREE.BoxGeometry(GATE * 2 + 2.8, 0.9, 1.6), gateMat, 0, 4.6, Z));
-
-  // Sign over the gate.
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 256;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#102a43';
-  ctx.fillRect(0, 0, 1024, 256);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 92px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('RUCU', 512, 96);
-  ctx.font = 'bold 44px Arial';
-  ctx.fillStyle = '#8fc7e8';
-  ctx.fillText('MAIN GATE', 512, 182);
-
-  const signTex = new THREE.CanvasTexture(canvas);
-  signTex.colorSpace = THREE.SRGBColorSpace;
-  const sign = new THREE.Mesh(
-    new THREE.PlaneGeometry(GATE * 1.6, GATE * 0.4),
-    new THREE.MeshBasicMaterial({ map: signTex })
+  const X = 52;
+  const Z_START = -8;
+  const LENGTH = 86;
+  const H = 2.55;
+  const wall = mesh(
+    new THREE.BoxGeometry(0.55, H, LENGTH),
+    wallMat,
+    X,
+    H / 2,
+    Z_START + LENGTH / 2
   );
-  sign.position.set(0, 4.6, Z - 0.85);
-  sign.rotation.y = Math.PI;
-  scene.add(sign);
-}
+  scene.add(wall);
+  colliders.push({ x: X, z: Z_START + LENGTH / 2, w: 0.55, d: LENGTH });
 
+  // Repeated brick piers and perforated concrete lattice panels at the top.
+  const pierMat = surface({ color: 0xb58a70, roughness: 1 });
+  const latticeMat = surface({ color: 0xc6a58e, roughness: 1 });
+  for (let i = 0; i <= LENGTH / 5; i++) {
+    const z = Z_START + i * 5;
+    scene.add(mesh(new THREE.BoxGeometry(0.82, H + 0.12, 0.82), pierMat, X, (H + 0.12) / 2, z));
+    if (i < LENGTH / 5) {
+      const panel = mesh(new THREE.BoxGeometry(0.48, 0.72, 4.1), latticeMat, X, H - 0.34, z + 2.5);
+      scene.add(panel);
+      // Small dark openings make the upper breeze-block pattern read as perforated.
+      const holeMat = surface({ color: 0x765747, roughness: 1 });
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < 5; col++) {
+          const hole = mesh(
+            new THREE.BoxGeometry(0.025, 0.13, 0.22),
+            holeMat,
+            X - 0.255,
+            H - 0.56 + row * 0.27,
+            z + 0.62 + col * 0.72,
+            { cast: false, receive: false }
+          );
+          scene.add(hole);
+        }
+      }
+    }
+  }
+
+  // A low, rough verge beside the wall echoes the earth-and-grass edge in the footage.
+  const vergeMat = surface({ color: 0x8f765e, roughness: 1 });
+  const verge = mesh(new THREE.BoxGeometry(2.2, 0.08, LENGTH), vergeMat, X - 1.25, 0.035, Z_START + LENGTH / 2, { cast: false });
+  scene.add(verge);
+}
 /* ------------------------------------------------------------------ *
  * Generic building shell
  * ------------------------------------------------------------------ */
@@ -269,41 +267,60 @@ function buildAcademicBlock(scene, colliders, loader) {
   const floorH = 3.1;
   const H = floors * floorH + 1.2;
 
-  const wallMat = surface({ color: 0xe9e4d6, roughness: 0.95 });
+  // The photo identifies the William Mkapa Resource Centre: white framing,
+  // broad warm-brown horizontal facade bands and large glazed window bays.
+  const wallMat = surface({ color: 0xe9e8e1, roughness: 0.95 });
   scene.add(mesh(new THREE.BoxGeometry(W, H, D), wallMat, x, H / 2, z));
   colliders.push({ x, z, w: W, d: D });
 
-  // Balcony bands between floors.
-  const bandMat = surface({ color: 0xf7f4ec, roughness: 0.9 });
-  for (let f = 1; f < floors; f++) {
-    const band = mesh(new THREE.BoxGeometry(W + 1.6, 0.34, D + 1.6), bandMat, x, f * floorH, z);
-    scene.add(band);
+  const bandMat = surface({ color: 0x76665e, roughness: 0.95 });
+  for (let f = 0; f <= floors; f++) {
+    const y = f * floorH + 0.12;
+    scene.add(mesh(new THREE.BoxGeometry(W + 0.45, 0.42, D + 0.45), bandMat, x, y, z));
   }
 
-  // Blue glazing.
-  const glass = surface({
-    color: 0x2f6f8f,
-    roughness: 0.25,
-    metalness: 0.35,
-    emissive: 0x14313f,
-    emissiveIntensity: 0.4,
-  });
+  const glass = surface({ color: 0x314d55, roughness: 0.28, metalness: 0.12 });
+  const frame = surface({ color: 0xf4f2e9, roughness: 0.85 });
   windowGrid(scene, {
-    x, y: 0.4, z, width: W, floors, cols: 10,
-    mat: glass, faceZ: -D / 2 - 0.06,
+    x, y: 0.48, z, width: W - 1.2, floors, cols: 9,
+    mat: glass, faceZ: -D / 2 - 0.28, frame,
   });
 
-  // Roof cap + water tanks on top.
-  scene.add(mesh(new THREE.BoxGeometry(W + 1, 0.6, D + 1), surface({ color: 0xd8d2c2 }), x, H + 0.3, z));
-  const tankMat = surface({ color: 0xbfc7c9, roughness: 0.7 });
-  for (const dx of [-9, 0, 9]) {
-    scene.add(mesh(new THREE.CylinderGeometry(1.1, 1.1, 1.6, 12), tankMat, x + dx, H + 1.4, z));
+  // Side-facing window bays help the building read as a real multi-sided block.
+  const sideFrame = surface({ color: 0xf1efe7, roughness: 0.85 });
+  for (let f = 0; f < floors; f++) {
+    for (let col = 0; col < 3; col++) {
+      const wy = 0.75 + f * floorH;
+      const wz = z - D / 2 + 3 + col * 4.8;
+      scene.add(mesh(new THREE.PlaneGeometry(2.7, 1.9), sideFrame, x + W / 2 + 0.035, wy, wz, { cast: false }));
+      scene.add(mesh(new THREE.PlaneGeometry(2.35, 1.55), glass, x + W / 2 + 0.055, wy, wz, { cast: false, receive: false }));
+    }
   }
 
-  // Entrance canopy.
-  scene.add(mesh(new THREE.BoxGeometry(8, 0.35, 4), surface({ color: 0x2f6f8f }), x, 3.4, z - D / 2 - 2));
-}
+  // Green fascia/signboard inspired by the visible William Mkapa roofline sign.
+  const signCanvas = document.createElement('canvas');
+  signCanvas.width = 1024;
+  signCanvas.height = 128;
+  const ctx = signCanvas.getContext('2d');
+  ctx.fillStyle = '#16834a';
+  ctx.fillRect(0, 0, 1024, 128);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 54px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('WILLIAM MKAPA RESOURCE CENTRE', 512, 66);
+  const signTexture = new THREE.CanvasTexture(signCanvas);
+  signTexture.colorSpace = THREE.SRGBColorSpace;
+  const sign = new THREE.Mesh(
+    new THREE.PlaneGeometry(W * 0.76, 1.35),
+    new THREE.MeshBasicMaterial({ map: signTexture })
+  );
+  sign.position.set(x, H - 0.75, z - D / 2 - 0.34);
+  scene.add(sign);
 
+  // Flat white parapet roofline, without unsupported rooftop water tanks.
+  scene.add(mesh(new THREE.BoxGeometry(W + 0.7, 0.55, D + 0.7), surface({ color: 0xf4f1e8 }), x, H + 0.25, z));
+}
 /* ------------------------------------------------------------------ *
  * Red-brick classroom block with a green metal roof
  * ------------------------------------------------------------------ */
@@ -348,31 +365,35 @@ function buildClassroomBlock(scene, colliders, loader) {
 function buildOfficeBlock(scene, colliders) {
   const x = 0, z = -58, W = 30, D = 11, H = 4.0;
 
-  const wallMat = surface({ color: 0xe2d9c6, roughness: 1 });
+  // The reference shows a low cream/dark-taupe block with a pale green roof,
+  // trees and a block-paved parking edge rather than a red-roofed standalone box.
+  const wallMat = surface({ color: 0xd8d3c7, roughness: 1 });
   scene.add(mesh(new THREE.BoxGeometry(W, H, D), wallMat, x, H / 2, z));
   colliders.push({ x, z, w: W, d: D });
 
-  const roofMat = surface({ color: 0x9e4636, roughness: 0.7, metalness: 0.2 });
-  scene.add(mesh(new THREE.BoxGeometry(W + 1.4, 0.3, D + 1.4), roofMat, x, H + 0.15, z));
+  const roofMat = surface({ color: 0x718d68, roughness: 0.82, metalness: 0.08 });
+  scene.add(mesh(new THREE.BoxGeometry(W + 1.4, 0.34, D + 1.4), roofMat, x, H + 0.17, z));
 
-  // Louvre-style windows.
-  const glassMat = surface({ color: 0x8fa6a2, roughness: 0.4, metalness: 0.15 });
-  const cols = 9, gap = W / cols;
+  const bandMat = surface({ color: 0x786b61, roughness: 0.95 });
+  scene.add(mesh(new THREE.BoxGeometry(W + 0.08, 0.38, 0.16), bandMat, x, 3.25, z + D / 2 + 0.06));
+
+  // Recessed louvre-style windows with visible pale frames.
+  const glassMat = surface({ color: 0x536b6a, roughness: 0.4, metalness: 0.1 });
+  const frameMat = surface({ color: 0xece8dc, roughness: 0.85 });
+  const cols = 8, gap = W / cols;
   for (let c = 0; c < cols; c++) {
     const wx = x - W / 2 + gap * (c + 0.5);
-    scene.add(mesh(new THREE.PlaneGeometry(gap * 0.55, 1.15), glassMat, wx, 2.3, z + D / 2 + 0.04, { cast: false }));
+    scene.add(mesh(new THREE.PlaneGeometry(gap * 0.68, 1.55), frameMat, wx, 2.35, z + D / 2 + 0.045, { cast: false }));
+    scene.add(mesh(new THREE.PlaneGeometry(gap * 0.54, 1.28), glassMat, wx, 2.35, z + D / 2 + 0.065, { cast: false, receive: false }));
   }
 
-  // Dark double door.
-  scene.add(mesh(new THREE.PlaneGeometry(2.4, 2.6), surface({ color: 0x4a1f1c }), x + 3, 1.3, z + D / 2 + 0.05, { cast: false }));
+  scene.add(mesh(new THREE.PlaneGeometry(2.4, 2.6), surface({ color: 0x4a4039 }), x + 3, 1.3, z + D / 2 + 0.08, { cast: false }));
 
-  // Block-paved car park in front.
-  const parkMat = surface({ color: 0x9c7f6d, roughness: 1 });
-  const park = mesh(new THREE.PlaneGeometry(26, 14), parkMat, x, 0.04, z + 14, { cast: false });
+  const parkMat = surface({ color: 0x9b8b79, roughness: 1 });
+  const park = mesh(new THREE.PlaneGeometry(34, 18), parkMat, x + 4, 0.045, z + 16, { cast: false });
   park.rotation.x = -Math.PI / 2;
   scene.add(park);
 }
-
 /* ------------------------------------------------------------------ *
  * Library / labs / lecture halls / cafeteria
  * ------------------------------------------------------------------ */
