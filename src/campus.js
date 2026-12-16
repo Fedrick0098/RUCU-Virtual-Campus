@@ -76,17 +76,20 @@ function buildSky(scene) {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   scene.background = tex;
-  scene.fog = new THREE.Fog(0xd2e0e6, 120, 340);
+  // Distant haze only: the hills sit 250-330 m out and should stay green
+  // rather than washing out to white pyramids.
+  scene.fog = new THREE.Fog(0xd7e3e6, 190, 780);
 }
 
 function buildTerrain(scene, loader) {
   const group = new THREE.Group();
 
-  // Red earth compound.
+  // Red earth compound. Extends well past the hills so the horizon never
+  // shows a seam where the ground plane ends.
   const groundMat = surface({ color: 0xb98a68, roughness: 1 });
-  assignTexture(groundMat, loader, 'tex-earth.jpg', { repeat: [26, 26] });
+  assignTexture(groundMat, loader, 'tex-earth.jpg', { repeat: [100, 100] });
   const ground = mesh(
-    new THREE.PlaneGeometry(420, 420, 1, 1),
+    new THREE.PlaneGeometry(1600, 1600, 1, 1),
     groundMat,
     0, 0, 0, { cast: false }
   );
@@ -133,11 +136,13 @@ function buildHills(scene) {
   const mat = surface({ color: 0x6f8f6a, roughness: 1 });
   const far = surface({ color: 0x8fa892, roughness: 1 });
 
+  // Kept well outside the compound: distance always exceeds radius, so a hill
+  // can never poke into the campus or across the walkways.
   for (let i = 0; i < 16; i++) {
     const angle = (i / 16) * Math.PI * 2 + 0.2;
-    const dist = 250 + (i % 3) * 40;
-    const radius = 70 + (i % 4) * 35;
-    const height = 26 + (i % 5) * 14;
+    const dist = 380 + (i % 3) * 45;
+    const radius = 90 + (i % 4) * 25;
+    const height = 30 + (i % 5) * 12;
     const hill = mesh(
       new THREE.ConeGeometry(radius, height, 9, 1),
       i % 2 ? far : mat,
