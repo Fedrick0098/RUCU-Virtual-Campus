@@ -1,0 +1,48 @@
+name: Uptime check
+
+# Lightweight availability probe: verifies the published site, its bundle and a
+# sample of media still respond. A failure shows up in the Actions tab.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the published site
+        run: |
+          set -euo pipefail
+          BASE="https://fedrick0098.github.io/RUCU-Virtual-Campus"
+          failed=0
+
+          check() {
+            local url="$1"
+            local code
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 -L "$url" || echo "000")
+            if [ "$code" = "200" ]; then
+              echo "OK   $code  $url"
+            else
+              echo "FAIL $code  $url"
+              failed=1
+            fi
+          }
+
+          check "$BASE/"
+          check "$BASE/media/academic-block.jpg"
+          check "$BASE/media/tex-brick.jpg"
+          check "$BASE/media/poster-gate.jpg"
+          check "$BASE/favicon.svg"
+          check "$BASE/robots.txt"
+
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::One or more site resources are unavailable"
+            exit 1
+          fi
+
+          echo "All resources reachable."

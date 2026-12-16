@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RUCU Virtual Campus">
+  <rect width="64" height="64" rx="14" fill="#102a43"/>
+  <path d="M20 47V17h13.2c5.6 0 9.3 3.1 9.3 8 0 3.7-1.9 6.2-5.2 7.2l6 14.8h-6.1l-5.3-13.6h-5.9V47H20Zm6-18.6h6.4c2.7 0 4.3-1.2 4.3-3.3s-1.6-3.2-4.3-3.2H26v6.5Z" fill="#f6e7c8"/>
+  <circle cx="46" cy="45" r="4" fill="#52d1a4"/>
+</svg>

@@ -13,16 +13,26 @@
       property="og:description"
       content="A student-built 3D walkthrough of the RUCU campus, modelled from real footage and photographs."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="media/academic-block.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>RUCU Virtual Campus | Explore the compound in 3D</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="canonical" href="https://fedrick0098.github.io/RUCU-Virtual-Campus/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" as="image" href="media/campus-photo.jpg" />
   </head>
   <body>
     <a class="skip-link" href="#explore">Skip to the 3D campus</a>
+
+    <noscript>
+      <div class="noscript">
+        <strong>The 3D campus needs JavaScript.</strong>
+        The photographs are still available further down the page.
+        <a href="#media">Jump to photographs</a>
+      </div>
+    </noscript>
 
     <div id="app">
       <header class="topbar">
@@ -70,19 +80,19 @@
           <div class="hero-art">
             <figure class="hero-photo">
               <img
-                src="media/academic-block.jpg"
-                alt="A multi-storey academic building on the RUCU campus"
+                src="media/campus-photo.jpg"
+                alt="Red-brick classroom block with white window frames and a green metal roof"
                 loading="eager"
               />
-              <figcaption>Academic block · Iringa</figcaption>
+              <figcaption>Red-brick classrooms · Iringa</figcaption>
             </figure>
             <figure class="hero-photo secondary">
               <img
-                src="media/brick-classroom.jpg"
-                alt="A single-storey red-brick classroom block with a green metal roof"
+                src="media/academic-block.jpg"
+                alt="A multi-storey academic building on the RUCU campus"
                 loading="lazy"
               />
-              <figcaption>Red-brick classrooms</figcaption>
+              <figcaption>Academic block</figcaption>
             </figure>
           </div>
         </section>

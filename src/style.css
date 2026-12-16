@@ -4,6 +4,30 @@
    green roofs, blue glazing.
    ================================================================== */
 
+/* Self-hosted so the site has no third-party font dependency.
+   Latin subset only; the variable fonts cover the weights used below. */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --ink: #102a43;
   --ink-soft: #334e68;
@@ -451,6 +475,38 @@ a { color: inherit; }
   z-index: 4;
 }
 .scene-error p { max-width: 42ch; color: #a8c6dc; font-size: 0.9rem; }
+.scene-error-link {
+  color: #7cc4f0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* no-JS notice */
+.noscript {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0 0;
+  background: var(--cream);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.noscript a { color: var(--blue-deep); font-weight: 600; }
+
+/* image that failed to load */
+.img-failed {
+  background: repeating-linear-gradient(
+    45deg,
+    #efe8d9,
+    #efe8d9 10px,
+    #e6ddcb 10px,
+    #e6ddcb 20px
+  );
+}
 
 /* joystick (touch only) */
 

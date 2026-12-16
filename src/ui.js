@@ -57,6 +57,20 @@ export function initGallery() {
   });
 }
 
+/** Keeps the page readable if an image fails to load (slow or broken network). */
+export function initImageFallbacks() {
+  const mark = (img) => {
+    img.classList.add('img-failed');
+    img.dataset.failed = 'true';
+  };
+
+  document.querySelectorAll('img').forEach((img) => {
+    img.addEventListener('error', () => mark(img), { once: true });
+    // Already failed before this ran.
+    if (img.complete && img.naturalWidth === 0) mark(img);
+  });
+}
+
 /* ------------------------------------------------------------------ *
  * Video modal
  * ------------------------------------------------------------------ */
@@ -87,6 +101,13 @@ export function initVideos() {
     modal.querySelector('.video-close').addEventListener('click', close);
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+    // A failed clip should say so rather than sit on a black rectangle.
+    video.addEventListener('error', () => {
+      if (!video.getAttribute('src')) return;
+      modal.querySelector('.video-caption').textContent =
+        'This clip could not be loaded. Check your connection and try again.';
+    });
   }
 
   document.querySelectorAll('[data-video]').forEach((el) => {

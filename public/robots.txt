@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fedrick0098.github.io/RUCU-Virtual-Campus/sitemap.xml

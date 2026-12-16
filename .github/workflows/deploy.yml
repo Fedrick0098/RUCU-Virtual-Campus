@@ -5,14 +5,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Only one deploy at a time; never cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 permissions:
   contents: read
   pages: write
   id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -20,21 +21,35 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      # npm ci installs exactly what the lockfile pins, so a build cannot
+      # drift because a dependency published a new version overnight.
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
       - name: Build
         run: npm run build -- --base=/RUCU-Virtual-Campus/
+
+      # Fails the deploy if the built site references a missing media file,
+      # ships an oversized asset, or lost a bundle. Runs before publishing.
+      - name: Verify build output
+        run: npm run verify
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
