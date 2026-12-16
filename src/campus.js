@@ -300,22 +300,24 @@ function buildAcademicBlock(scene, colliders, loader) {
   // Green fascia/signboard inspired by the visible William Mkapa roofline sign.
   const signCanvas = document.createElement('canvas');
   signCanvas.width = 1024;
-  signCanvas.height = 128;
+  signCanvas.height = 160;
   const ctx = signCanvas.getContext('2d');
   ctx.fillStyle = '#16834a';
-  ctx.fillRect(0, 0, 1024, 128);
+  ctx.fillRect(0, 0, 1024, 160);
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 54px Arial';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('WILLIAM MKAPA RESOURCE CENTRE', 512, 66);
+  ctx.font = 'bold 43px Arial';
+  ctx.fillText('BENJAMIN WILLIAM MKAPA', 512, 58);
+  ctx.font = 'bold 34px Arial';
+  ctx.fillText('LEARNING RESOURCE CENTRE', 512, 112);
   const signTexture = new THREE.CanvasTexture(signCanvas);
   signTexture.colorSpace = THREE.SRGBColorSpace;
   const sign = new THREE.Mesh(
-    new THREE.PlaneGeometry(W * 0.76, 1.35),
+    new THREE.PlaneGeometry(W * 0.76, 1.55),
     new THREE.MeshBasicMaterial({ map: signTexture })
   );
-  sign.position.set(x, H - 0.75, z - D / 2 - 0.34);
+  sign.position.set(x, H - 0.82, z - D / 2 - 0.34);
   scene.add(sign);
 
   // Flat white parapet roofline, without unsupported rooftop water tanks.
