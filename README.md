@@ -94,6 +94,28 @@ ffmpeg -ss 119 -i source.mp4 -frames:v 1 \
 The corrupt clip can potentially be repaired with `untrunc`, using the healthy 4K
 clip from the same device as a reference file.
 
+## Reliability and operations
+
+The site is designed to stay available and to fail visibly rather than silently.
+
+| Concern | How it is handled |
+| --- | --- |
+| Reproducible builds | Deploys run `npm ci` against the committed `package-lock.json` on a pinned Node 22, so a dependency publishing a new version cannot change a build overnight |
+| Broken assets never ship | `scripts/verify-build.mjs` runs after every build and fails the workflow if a referenced media file, JS/CSS bundle or required root file is missing, empty or oversized |
+| Build failures are visible | `npm run check` runs the build and the verification locally; the same gate runs in CI before publishing |
+| Runtime failure | WebGL support is detected first; scene construction is wrapped in `try/catch`; `webglcontextlost` is handled. Any failure shows a readable message linking to the photographs instead of a blank canvas |
+| Slow or failed media | Images get a neutral pattern on error, video shows an explanatory message, and media is lazy-loaded |
+| Availability monitoring | `.github/workflows/health.yml` probes the published page and a sample of assets every six hours and records a failure in the Actions tab |
+| Third-party dependencies | Fonts are self-hosted (Fraunces, Inter — 113 KB total); the site makes no request to Google Fonts at runtime |
+| Search and sharing | `robots.txt`, `sitemap.xml`, canonical URL, Open Graph tags, favicon and web manifest are all shipped |
+| Media weight | Video clips are re-encoded for the web: total media dropped from 92.7 MB to 42.9 MB |
+
+To reproduce the full gate locally:
+
+```bash
+npm run check
+```
+
 ## Roadmap
 
 - Survey exact building positions with a GPS walk-through and replace approximate geometry
